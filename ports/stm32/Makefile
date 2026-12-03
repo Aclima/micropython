@@ -1,3 +1,16 @@
+# Optional USB string descriptor overrides (passed on the make command line)
+USB_MANUFACTURER ?=
+USB_PRODUCT ?=
+
+ifneq ($(USB_MANUFACTURER),)
+CFLAGS += -DMICROPY_HW_USB_MANUFACTURER_STRING='"$(subst ",\",$(USB_MANUFACTURER))"'
+endif
+
+ifneq ($(USB_PRODUCT),)
+CFLAGS += -DMICROPY_HW_USB_PRODUCT_FS_STRING='"$(subst ",\",$(USB_PRODUCT))"'
+CFLAGS += -DMICROPY_HW_USB_PRODUCT_HS_STRING='"$(subst ",\",$(USB_PRODUCT))"'
+endif
+
 # Select the board to build for:
 ifdef BOARD_DIR
 # Custom board path - remove trailing slash and get the final component of
